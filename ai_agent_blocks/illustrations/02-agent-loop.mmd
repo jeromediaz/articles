@@ -1,0 +1,13 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#2563eb', 'primaryTextColor': '#1e293b', 'lineColor': '#2563eb', 'fontSize': '16px'}}}%%
+graph LR
+    P["👁️  Perceive<br/>(receive input)"]
+    D["🧠  Decide<br/>(LLM reasoning)"]
+    A["⚡  Act<br/>(call tool / API)"]
+    O["📋  Observe<br/>(get result)"]
+
+    P --> D --> A --> O --> D
+
+    style P fill:#eff6ff,stroke:#2563eb,stroke-width:2px
+    style D fill:#2563eb,stroke:#2563eb,stroke-width:2px,color:#ffffff
+    style A fill:#eff6ff,stroke:#2563eb,stroke-width:2px
+    style O fill:#eff6ff,stroke:#2563eb,stroke-width:2px

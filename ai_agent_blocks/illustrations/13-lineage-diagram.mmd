@@ -1,0 +1,18 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#2563eb', 'primaryTextColor': '#1e293b', 'lineColor': '#2563eb', 'fontSize': '15px'}}}%%
+graph LR
+    RAG["📚 RAG<br/>(Retrieval-Augmented Generation)<br/>External knowledge via retrieval"]
+    REACT["🔄 ReAct<br/>(Reason + Act)<br/>Thought / Action / Observation loop"]
+    CONST["🔒 Constrained Generation<br/>Structured output via grammar / logit masking"]
+    FN["⚡ Function Calling<br/>Structured tool invocation (JSON schema)"]
+    MCP["🌐 MCP<br/>(Model Context Protocol)<br/>Open standard: tools, resources, prompts"]
+
+    RAG --> REACT
+    REACT --> CONST
+    CONST --> FN
+    FN --> MCP
+
+    style RAG fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style REACT fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    style CONST fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    style FN fill:#eff6ff,stroke:#2563eb,stroke-width:2px
+    style MCP fill:#2563eb,stroke:#2563eb,stroke-width:2px,color:#ffffff

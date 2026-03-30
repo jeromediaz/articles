@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="system-ui, sans-serif">
+  <rect width="800" height="420" fill="#ffffff"/>
+
+  <!-- Row labels -->
+  <rect x="0" y="60" width="110" height="100" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="55" y="105" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="bold">LLM</text>
+  <text x="55" y="122" text-anchor="middle" font-size="11" fill="#64748b">(reasoning)</text>
+
+  <rect x="0" y="220" width="110" height="100" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="55" y="265" text-anchor="middle" font-size="13" fill="#16a34a" font-weight="bold">App</text>
+  <text x="55" y="282" text-anchor="middle" font-size="11" fill="#64748b">(execution)</text>
+
+  <!-- Step 1: Thought -->
+  <rect x="130" y="60" width="140" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="100" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="bold">Thought</text>
+  <text x="200" y="118" text-anchor="middle" font-size="11" fill="#1e293b">"I need to check</text>
+  <text x="200" y="133" text-anchor="middle" font-size="11" fill="#1e293b">the weather API"</text>
+
+  <!-- Step 2: Action -->
+  <rect x="330" y="220" width="140" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="400" y="260" text-anchor="middle" font-size="13" fill="#16a34a" font-weight="bold">Action</text>
+  <text x="400" y="278" text-anchor="middle" font-size="11" fill="#1e293b">call weather(</text>
+  <text x="400" y="293" text-anchor="middle" font-size="11" fill="#1e293b">city="Paris")</text>
+
+  <!-- Step 3: Observation -->
+  <rect x="530" y="60" width="140" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="100" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="bold">Observation</text>
+  <text x="600" y="118" text-anchor="middle" font-size="11" fill="#1e293b">"Result: 18°C,</text>
+  <text x="600" y="133" text-anchor="middle" font-size="11" fill="#1e293b">partly cloudy"</text>
+
+  <!-- Step 4: Thought 2 -->
+  <rect x="130" y="300" width="140" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="200" y="335" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="bold">Thought 2</text>
+  <text x="200" y="353" text-anchor="middle" font-size="11" fill="#64748b">…next reasoning…</text>
+
+  <!-- Arrows -->
+  <!-- Thought → Action (diagonal down) -->
+  <line x1="270" y1="110" x2="330" y2="270" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- Action → Observation (diagonal up) -->
+  <line x1="470" y1="270" x2="530" y2="110" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <!-- Observation → Thought 2 (smooth curve underneath) -->
+  <path d="M 600,160 C 600,420 130,420 200,380" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" stroke-dasharray="5,3"/>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e293b">ReAct Loop — Unrolled</text>
+  <text x="400" y="50" text-anchor="middle" font-size="12" fill="#64748b">Thought (LLM) → Action (App) → Observation (LLM) → …</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#16a34a"/>
+    </marker>
+  </defs>
+</svg>

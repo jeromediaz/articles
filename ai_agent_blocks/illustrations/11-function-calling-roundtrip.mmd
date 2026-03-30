@@ -1,0 +1,15 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#2563eb', 'primaryTextColor': '#1e293b', 'lineColor': '#2563eb', 'fontSize': '15px'}}}%%
+sequenceDiagram
+    participant DEV as 👨‍💻 Developer App
+    participant API as ☁️ LLM API
+    participant LLM as 🧠 LLM
+
+    DEV->>API: 1. Send messages + tool schemas
+    API->>LLM: 2. Forward prompt
+    LLM-->>API: 3. tool_call { name, arguments }
+    API-->>DEV: 4. Return tool_call response
+    DEV->>DEV: 5. Execute tool locally
+    DEV->>API: 6. Send tool result as message
+    API->>LLM: 7. Forward updated context
+    LLM-->>API: 8. Final text answer
+    API-->>DEV: 9. Return assistant message

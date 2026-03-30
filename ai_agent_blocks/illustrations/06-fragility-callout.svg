@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 370" width="700" height="370" font-family="system-ui, sans-serif">
+  <rect width="700" height="370" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e293b">ReAct Fragility — One Typo Breaks Everything</text>
+
+  <!-- LLM Output box -->
+  <rect x="40" y="60" width="280" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">LLM Output (raw text)</text>
+  <text x="60" y="110" font-size="12" font-family="monospace" fill="#1e293b">Thought: need weather</text>
+  <text x="60" y="130" font-size="12" font-family="monospace" fill="#1e293b">Action: wether(city=Paris)</text>
+  <text x="60" y="148" font-size="12" font-family="monospace" fill="#dc2626">          ↑ typo!</text>
+  <text x="60" y="166" font-size="12" font-family="monospace" fill="#64748b">Observation: ???</text>
+
+  <!-- Arrow to parser -->
+  <line x1="320" y1="110" x2="375" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="350" y="101" text-anchor="middle" font-size="11" fill="#64748b">parse</text>
+
+  <!-- Parser box -->
+  <rect x="380" y="80" width="260" height="60" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="510" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">Parser</text>
+  <text x="510" y="125" text-anchor="middle" font-size="12" fill="#dc2626">KeyError: 'wether'</text>
+
+  <!-- Connector from parser to fragility -->
+  <line x1="510" y1="140" x2="510" y2="218" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Fragility box — aligned with "What we want instead" (y=220, height=120) -->
+  <rect x="380" y="220" width="260" height="120" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="510" y="248" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">Fragility</text>
+  <text x="510" y="268" text-anchor="middle" font-size="12" fill="#1e293b">The app must parse</text>
+  <text x="510" y="285" text-anchor="middle" font-size="12" fill="#1e293b">free-form text into</text>
+  <text x="510" y="302" text-anchor="middle" font-size="12" fill="#1e293b">structured calls.</text>
+  <text x="510" y="321" text-anchor="middle" font-size="12" fill="#dc2626">Any deviation → crash.</text>
+
+  <!-- What we want instead label -->
+  <rect x="40" y="220" width="280" height="120" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="180" y="243" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">What we want instead</text>
+  <!-- Syntax-highlighted JSON — one element per line -->
+  <text x="60" y="262" font-size="12" font-family="monospace" fill="#64748b">{</text>
+  <text x="74" y="278" font-size="12" font-family="monospace">
+    <tspan fill="#2563eb">"name"</tspan><tspan fill="#64748b">:</tspan><tspan fill="#16a34a"> "weather"</tspan><tspan fill="#64748b">,</tspan>
+  </text>
+  <text x="74" y="294" font-size="12" font-family="monospace">
+    <tspan fill="#2563eb">"args"</tspan><tspan fill="#64748b">: {</tspan><tspan fill="#2563eb">"city"</tspan><tspan fill="#64748b">:</tspan><tspan fill="#16a34a"> "Paris"</tspan><tspan fill="#64748b">}</tspan>
+  </text>
+  <text x="60" y="310" font-size="12" font-family="monospace" fill="#64748b">}</text>
+
+  <defs>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#dc2626"/>
+    </marker>
+  </defs>
+</svg>

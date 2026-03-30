@@ -1,0 +1,22 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#2563eb', 'primaryTextColor': '#1e293b', 'lineColor': '#64748b', 'fontSize': '16px'}}}%%
+graph LR
+    subgraph LLM["🧠  LLM — what it knows"]
+        direction TB
+        T1["Language & reasoning"]
+        T2["World knowledge (training cutoff)"]
+        T3["Code generation"]
+        T4["Summarisation & translation"]
+    end
+
+    subgraph WORLD["🌍  World — what it cannot reach"]
+        direction TB
+        W1["Live data & APIs"]
+        W2["Your files & databases"]
+        W3["Running processes"]
+        W4["External services"]
+    end
+
+    LLM -- "❌  no bridge" --- WORLD
+
+    style LLM fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e293b
+    style WORLD fill:#fef2f2,stroke:#dc2626,stroke-width:2px,color:#1e293b

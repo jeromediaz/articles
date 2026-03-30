@@ -1,0 +1,22 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#2563eb', 'primaryTextColor': '#1e293b', 'lineColor': '#2563eb', 'fontSize': '16px'}}}%%
+graph LR
+    Q["❓ User Query"]
+    R["🔍 Retriever<br/>(search & rank)"]
+    DB[("📚 Document<br/>Store")]
+    CTX["📄 Retrieved<br/>Context"]
+    LLM["🧠 LLM"]
+    ANS["✅ Answer"]
+
+    Q --> R
+    DB --> R
+    R --> CTX
+    Q --> LLM
+    CTX --> LLM
+    LLM --> ANS
+
+    style Q fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style R fill:#eff6ff,stroke:#2563eb,stroke-width:2px
+    style DB fill:#f0fdf4,stroke:#16a34a,stroke-width:2px
+    style CTX fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    style LLM fill:#2563eb,stroke:#2563eb,stroke-width:2px,color:#ffffff
+    style ANS fill:#f0fdf4,stroke:#16a34a,stroke-width:2px
